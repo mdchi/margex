@@ -1,0 +1,3 @@
+Descripcion y estrategia de operacion:
+Si la vela de 1min de la apertura de la bolsa de new york cierra al alza, hacer un short en la primera resistencia calculada en velas de 5min, y el TP en el primer soporte en velas de 5min.
+Si la vela de 1min de la apertura de la bolsa de new york cierra a la baja, hacer un long en el primer soporte calculada en velas de 5min, y el TP en la primer resistencia en velas de 5min.

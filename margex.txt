@@ -1,0 +1,7 @@
+====================================================================================================
+📜 REGISTRO DE OPERACIONES MARGEX BOT
+====================================================================================================
+Fecha: 2026-08-21 | Hora: 09:39:00 ART | Tipo: SHORT | Precio Entrada: $77385.70 | Precio Salida: $76855.53
+Fecha: 2026-08-21 | Hora: 09:41:00 ART | Tipo: SHORT | Precio Entrada: $77506.09 | Precio Salida: $77271.25
+Fecha: 2026-08-21 | Hora: 09:46:00 ART | Tipo: LONG  | Precio Entrada: $77248.90 | Precio Salida: $77420.16
+Fecha: 2026-08-21 | Hora: 09:55:00 ART | Tipo: SHORT | Precio Entrada: $77174.03 | Precio Salida: $77174.00

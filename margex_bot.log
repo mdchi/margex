@@ -1,0 +1,443 @@
+2026-08-21 09:29:18,876 [INFO] 
+================================================================================
+🤖 BOT DE TRADING MARGEX - AUTOMÁTICO VISUAL (10:30 ART) [PYAUTOGUI]
+================================================================================
+📜 DESCRIPCIÓN Y ESTRATEGIA DE OPERACIÓN:
+--------------------------------------------------------------------------------
+• Objetivo: Operar la apertura de Wall Street / NY Stock Exchange (10:30 AM ART).
+• URL Plataforma : https://margex.com/app/trade?label=BTCUSD (Navegador Predeterminado del Sistema).
+• Motor Visual  : PyAutoGUI (Reconocimiento de imágenes PNG).
+• Vela de Señal  : Vela de 1 Minuto (1m) de 10:30:00 AM a 10:30:59 AM ART.
+• Cálculo S/R    : 📊 VELAS DE 5 MINUTOS (5m)
+
+⚡ SECUENCIA DE AUTOMATIZACIÓN EN PANTALLA (3 PASOS):
+• Paso 1: 1long.png (para LONG) / 1short.png (para SHORT)
+• Paso 2: 2limitclose.png (Cerrar operación - Zona derecha inferior de la pantalla)
+• Paso 3: 3limitconfirm.png (Confirmar cierre - clics repetidos hasta cerrar)
+
+⚙️ CONFIGURACIÓN DE PARÁMETROS EN MARGEX:
+--------------------------------------------------------------------------------
+• Modo de Operación       : LIMIT
+• Margen / Apalancamiento : ISOLATED (Aislado) @ 60x
+• Tamaño de Orden        : $60.00 USD
+• Método S/R              : VELAS DE 5 MINUTOS (Puntos Pivote Clásicos 5m)
+• Modo Automatización    : ⚡ AUTOMÁTICO VISUAL POR IMÁGENES
+
+📅 CALENDARIO Y PROGRAMACIÓN:
+--------------------------------------------------------------------------------
+• Estado Actual     : Viernes 2026-08-21 09:29:18 ART
+• Filtro Fin de Sem.: ⛔ SÁBADOS Y DOMINGOS OMITIDOS (Mercados cerrados).
+• Próxima Apertura  : 🗓️ Viernes 2026-08-21 10:30:00 ART
+• Tiempo Restante   : ⏳ 1h 0m 41s
+================================================================================
+
+2026-08-21 09:39:41,843 [INFO] 
+================================================================================
+🤖 BOT DE TRADING MARGEX - AUTOMÁTICO VISUAL (10:30 ART) [PYAUTOGUI]
+================================================================================
+📜 DESCRIPCIÓN Y ESTRATEGIA DE OPERACIÓN:
+--------------------------------------------------------------------------------
+• Objetivo: Operar la apertura de Wall Street / NY Stock Exchange (10:30 AM ART).
+• URL Plataforma : https://margex.com/app/trade?label=BTCUSD (Navegador Predeterminado del Sistema).
+• Motor Visual  : PyAutoGUI (Reconocimiento de imágenes PNG).
+• Vela de Señal  : Vela de 1 Minuto (1m) de las 10:30:00 AM ART.
+• Cálculo S/R    : 📊 VELAS DE 5 MINUTOS (5m).
+
+📈 LÓGICA DE ESTRATEGIA:
+• Si la vela de 1min de la apertura de NY cierra AL ALZA (Alcista / Verde):
+   ↳ Hacer un SHORT en la 1° Resistencia (R1) calculada en velas de 5min.
+   ↳ Take Profit (TP) en el 1° Soporte (S1) en velas de 5min.
+
+• Si la vela de 1min de la apertura de NY cierra A LA BAJA (Bajista / Roja):
+   ↳ Hacer un LONG en el 1° Soporte (S1) calculado en velas de 5min.
+   ↳ Take Profit (TP) en la 1° Resistencia (R1) en velas de 5min.
+
+⚡ SECUENCIA DE AUTOMATIZACIÓN EN PANTALLA (3 PASOS):
+• Paso 1: 1long.png (para LONG) / 1short.png (para SHORT)
+• Paso 2: 2limitclose.png (Cerrar operación - Zona derecha inferior de la pantalla)
+• Paso 3: 3limitconfirm.png (Confirmar cierre - Zona central, clics repetidos hasta cerrar)
+
+⚙️ CONFIGURACIÓN DE PARÁMETROS EN MARGEX:
+--------------------------------------------------------------------------------
+• Modo de Operación       : LIMIT
+• Margen / Apalancamiento : ISOLATED (Aislado) @ 60x
+• Tamaño de Orden        : $60.00 USD
+• Método S/R              : VELAS DE 5 MINUTOS (Puntos Pivote Clásicos 5m)
+• Modo Automatización    : ⚡ AUTOMÁTICO VISUAL POR IMÁGENES
+
+📅 CALENDARIO Y PROGRAMACIÓN:
+--------------------------------------------------------------------------------
+• Estado Actual     : Viernes 2026-08-21 09:39:41 ART
+• Filtro Fin de Sem.: ⛔ SÁBADOS Y DOMINGOS OMITIDOS (Mercados cerrados).
+• Próxima Apertura  : 🗓️ Viernes 2026-08-21 10:30:00 ART
+• Tiempo Restante   : ⏳ 50m 18s
+================================================================================
+
+2026-08-21 09:39:44,005 [INFO] ⚡ Ejecutando testeo automático visual...
+2026-08-21 09:39:44,006 [INFO] 🔍 Buscando velas 1m y 5m...
+2026-08-21 09:39:44,763 [INFO] [TEST INMEDIATO] Vela 1m actual en curso: 09:39:00 ART (Open=$77030.00, Precio Actual=$77206.47)
+2026-08-21 09:39:44,764 [INFO] ===========================================================================
+2026-08-21 09:39:44,765 [INFO] 📊 VELA 1m 10:30 ART (2026-08-21 09:39:00 ART)
+2026-08-21 09:39:44,765 [INFO]    • Open 1m : $77030.00 | Close 1m: $77206.47
+2026-08-21 09:39:44,766 [INFO] 📊 VELA 5m (09:35:00 ART)
+2026-08-21 09:39:44,767 [INFO]    • High 5m : $77214.00 | Low 5m: $76683.83 | Close 5m: $77206.47
+2026-08-21 09:39:44,767 [INFO]    📌 R1 (5m) : $77385.70
+2026-08-21 09:39:44,768 [INFO]    📌 S1 (5m) : $76855.53
+2026-08-21 09:39:44,769 [INFO] 💡 Estado de Vela 1m: BULLISH / VERDE (📈)
+2026-08-21 09:39:44,770 [INFO] 📄 Operación registrada exitosamente en margex.txt
+2026-08-21 09:39:44,771 [INFO] 🎯 Disparando automatización visual en el navegador...
+2026-08-21 09:39:44,772 [INFO] 🌐 Abriendo https://margex.com/app/trade?label=BTCUSD en el navegador predeterminado...
+2026-08-21 09:39:44,984 [INFO] ⏳ Esperando 5 segundos para que la página de Margex cargue completamente...
+2026-08-21 09:39:44,984 [INFO]    Iniciando automatización en pantalla en 5 segundos...
+2026-08-21 09:39:45,987 [INFO]    Iniciando automatización en pantalla en 4 segundos...
+2026-08-21 09:39:46,987 [INFO]    Iniciando automatización en pantalla en 3 segundos...
+2026-08-21 09:39:47,988 [INFO]    Iniciando automatización en pantalla en 2 segundos...
+2026-08-21 09:39:48,989 [INFO]    Iniciando automatización en pantalla en 1 segundos...
+2026-08-21 09:39:49,990 [INFO] ⚡ EJECUTANDO AUTOMATIZACIÓN DE PANTALLA CON RECONOCIMIENTO DE IMÁGENES:
+2026-08-21 09:39:49,991 [INFO]    • Señal           : SHORT
+2026-08-21 09:39:49,995 [INFO]    • Modo Ejecución  : 🧪 TEST (Pausa de 10s entre Paso 1 y Paso 2)
+2026-08-21 09:39:50,003 [INFO] 🔍 Buscando elemento UI: 'Paso 1: Abrir Short (1short.png)' (1short.png, short.png, Short.png)...
+2026-08-21 09:39:50,095 [INFO]    ✅ 'Paso 1: Abrir Short (1short.png)' encontrado en X=209, Y=514 [Confianza=0.80].
+2026-08-21 09:39:51,113 [INFO] ⏳ [MODO TEST] Esperando 10 segundos antes de ejecutar el Paso 2 (2limitclose.png)...
+2026-08-21 09:39:51,114 [INFO]    Continuando a Paso 2 en 10 segundos...
+2026-08-21 09:39:52,120 [INFO]    Continuando a Paso 2 en 9 segundos...
+2026-08-21 09:39:53,121 [INFO]    Continuando a Paso 2 en 8 segundos...
+2026-08-21 09:39:54,122 [INFO]    Continuando a Paso 2 en 7 segundos...
+2026-08-21 09:39:55,123 [INFO]    Continuando a Paso 2 en 6 segundos...
+2026-08-21 09:39:56,124 [INFO]    Continuando a Paso 2 en 5 segundos...
+2026-08-21 09:39:57,125 [INFO]    Continuando a Paso 2 en 4 segundos...
+2026-08-21 09:39:58,127 [INFO]    Continuando a Paso 2 en 3 segundos...
+2026-08-21 09:39:59,128 [INFO]    Continuando a Paso 2 en 2 segundos...
+2026-08-21 09:40:00,129 [INFO]    Continuando a Paso 2 en 1 segundos...
+2026-08-21 09:40:01,130 [INFO] 🔍 Buscando elemento UI: 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' (2limitclose.png, limitclose.png, Limitclose.png, LimitClose.png) (Región prioritaria=(576, 324, 1344, 756))...
+2026-08-21 09:40:01,196 [INFO]    ✅ 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' encontrado en X=1866, Y=914 [Confianza=0.80].
+2026-08-21 09:40:02,208 [INFO] 🔄 Buscando y haciendo clic repetidamente en 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) hasta que se cierre...
+2026-08-21 09:40:02,208 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:40:02,275 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' encontrado en X=1038, Y=789 [Confianza=0.80].
+2026-08-21 09:40:03,292 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 2)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:40:03,362 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 2)' encontrado en X=1038, Y=789 [Confianza=0.80].
+2026-08-21 09:40:04,377 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 3)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:40:06,543 [WARNING]    ⚠️ No se pudo localizar en pantalla la imagen para 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 3)' tras 2.0s.
+2026-08-21 09:40:06,543 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' ya no está visible en pantalla (se cerró exitosamente tras 2 clic(s)).
+2026-08-21 09:40:06,544 [INFO] 
+===========================================================================
+🚀 EJECUCIÓN VISUAL COMPLETADA (PASOS DE AUTOGUI)
+===========================================================================
+1. PASO 1 (Señal)    : 1short.png (SHORT)
+2. PASO 2 (Cierre)   : 2limitclose.png (Zona Derecha Inferior)
+3. PASO 3 (Confirmar): 3limitconfirm.png (Zona Central - Clics hasta cerrar)
+===========================================================================
+💡 Estado: Secuencia visual finalizada exitosamente.
+===========================================================================
+
+2026-08-21 09:41:55,283 [INFO] 
+================================================================================
+🤖 BOT DE TRADING MARGEX - AUTOMÁTICO VISUAL (10:30 ART) [PYAUTOGUI]
+================================================================================
+📜 DESCRIPCIÓN Y ESTRATEGIA DE OPERACIÓN:
+--------------------------------------------------------------------------------
+• Objetivo: Operar la apertura de Wall Street / NY Stock Exchange (10:30 AM ART).
+• URL Plataforma : https://margex.com/app/trade?label=BTCUSD (Navegador Predeterminado del Sistema).
+• Motor Visual  : PyAutoGUI (Reconocimiento de imágenes PNG).
+• Vela de Señal  : Vela de 1 Minuto (1m) de las 10:30:00 AM ART.
+• Cálculo S/R    : 📊 VELAS DE 5 MINUTOS (5m).
+
+📈 LÓGICA DE ESTRATEGIA:
+• Si la vela de 1min de la apertura de NY cierra AL ALZA (Alcista / Verde):
+   ↳ Hacer un SHORT en la 1° Resistencia (R1) calculada en velas de 5min.
+   ↳ Take Profit (TP) en el 1° Soporte (S1) en velas de 5min.
+
+• Si la vela de 1min de la apertura de NY cierra A LA BAJA (Bajista / Roja):
+   ↳ Hacer un LONG en el 1° Soporte (S1) calculado en velas de 5min.
+   ↳ Take Profit (TP) en la 1° Resistencia (R1) en velas de 5min.
+
+⚡ SECUENCIA DE AUTOMATIZACIÓN EN PANTALLA (3 PASOS):
+• Paso 1: 1long.png (para LONG) / 1short.png (para SHORT)
+• Paso 2: 2limitclose.png (Cerrar operación - Zona derecha inferior de la pantalla)
+• Paso 3: 3limitconfirm.png (Confirmar cierre - Zona central, clics repetidos hasta cerrar)
+
+⚙️ CONFIGURACIÓN DE PARÁMETROS EN MARGEX:
+--------------------------------------------------------------------------------
+• Modo de Operación       : LIMIT
+• Margen / Apalancamiento : ISOLATED (Aislado) @ 60x
+• Tamaño de Orden        : $60.00 USD
+• Método S/R              : VELAS DE 5 MINUTOS (Puntos Pivote Clásicos 5m)
+• Modo Automatización    : ⚡ AUTOMÁTICO VISUAL POR IMÁGENES
+
+📅 CALENDARIO Y PROGRAMACIÓN:
+--------------------------------------------------------------------------------
+• Estado Actual     : Viernes 2026-08-21 09:41:55 ART
+• Filtro Fin de Sem.: ⛔ SÁBADOS Y DOMINGOS OMITIDOS (Mercados cerrados).
+• Próxima Apertura  : 🗓️ Viernes 2026-08-21 10:30:00 ART
+• Tiempo Restante   : ⏳ 48m 4s
+================================================================================
+
+2026-08-21 09:41:57,190 [INFO] ⚡ Ejecutando testeo automático visual...
+2026-08-21 09:41:57,190 [INFO] 🔍 Buscando velas 1m y 5m...
+2026-08-21 09:41:57,956 [INFO] [TEST INMEDIATO] Vela 1m actual en curso: 09:41:00 ART (Open=$77302.01, Precio Actual=$77419.34)
+2026-08-21 09:41:57,957 [INFO] ===========================================================================
+2026-08-21 09:41:57,960 [INFO] 📊 VELA 1m 10:30 ART (2026-08-21 09:41:00 ART)
+2026-08-21 09:41:57,967 [INFO]    • Open 1m : $77302.01 | Close 1m: $77419.34
+2026-08-21 09:41:57,967 [INFO] 📊 VELA 5m (09:40:00 ART)
+2026-08-21 09:41:57,968 [INFO]    • High 5m : $77434.84 | Low 5m: $77200.00 | Close 5m: $77424.29
+2026-08-21 09:41:57,968 [INFO]    📌 R1 (5m) : $77506.09
+2026-08-21 09:41:57,969 [INFO]    📌 S1 (5m) : $77271.25
+2026-08-21 09:41:57,969 [INFO] 💡 Estado de Vela 1m: BULLISH / VERDE (📈)
+2026-08-21 09:41:57,970 [INFO] 📄 Operación registrada exitosamente en margex.txt
+2026-08-21 09:41:57,970 [INFO] 🎯 Disparando automatización visual en el navegador...
+2026-08-21 09:41:57,981 [INFO] 🌐 Abriendo https://margex.com/app/trade?label=BTCUSD en el navegador predeterminado...
+2026-08-21 09:41:58,185 [INFO] ⏳ Esperando 5 segundos para que la página de Margex cargue completamente...
+2026-08-21 09:41:58,185 [INFO]    Iniciando automatización en pantalla en 5 segundos...
+2026-08-21 09:41:59,187 [INFO]    Iniciando automatización en pantalla en 4 segundos...
+2026-08-21 09:42:00,188 [INFO]    Iniciando automatización en pantalla en 3 segundos...
+2026-08-21 09:42:01,189 [INFO]    Iniciando automatización en pantalla en 2 segundos...
+2026-08-21 09:42:02,190 [INFO]    Iniciando automatización en pantalla en 1 segundos...
+2026-08-21 09:42:03,191 [INFO] ⚡ EJECUTANDO AUTOMATIZACIÓN DE PANTALLA CON RECONOCIMIENTO DE IMÁGENES:
+2026-08-21 09:42:03,191 [INFO]    • Señal           : SHORT
+2026-08-21 09:42:03,192 [INFO]    • Modo Ejecución  : 🧪 TEST (Pausa de 10s entre Paso 1 y Paso 2)
+2026-08-21 09:42:03,199 [INFO] 🔍 Buscando elemento UI: 'Paso 1: Abrir Short (1short.png)' (1short.png, short.png, Short.png)...
+2026-08-21 09:42:03,298 [INFO]    ✅ 'Paso 1: Abrir Short (1short.png)' encontrado en X=209, Y=514 [Confianza=0.80].
+2026-08-21 09:42:04,313 [INFO] ⏳ [MODO TEST] Esperando 10 segundos antes de ejecutar el Paso 2 (2limitclose.png)...
+2026-08-21 09:42:04,314 [INFO]    Continuando a Paso 2 en 10 segundos...
+2026-08-21 09:42:05,318 [INFO]    Continuando a Paso 2 en 9 segundos...
+2026-08-21 09:42:06,319 [INFO]    Continuando a Paso 2 en 8 segundos...
+2026-08-21 09:42:07,320 [INFO]    Continuando a Paso 2 en 7 segundos...
+2026-08-21 09:42:08,322 [INFO]    Continuando a Paso 2 en 6 segundos...
+2026-08-21 09:42:09,323 [INFO]    Continuando a Paso 2 en 5 segundos...
+2026-08-21 09:42:10,324 [INFO]    Continuando a Paso 2 en 4 segundos...
+2026-08-21 09:42:11,326 [INFO]    Continuando a Paso 2 en 3 segundos...
+2026-08-21 09:42:12,327 [INFO]    Continuando a Paso 2 en 2 segundos...
+2026-08-21 09:42:13,328 [INFO]    Continuando a Paso 2 en 1 segundos...
+2026-08-21 09:42:14,329 [INFO] 🔍 Buscando elemento UI: 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' (2limitclose.png, limitclose.png, Limitclose.png, LimitClose.png) (Región prioritaria=(576, 324, 1344, 756))...
+2026-08-21 09:42:14,552 [INFO]    ✅ 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' encontrado en X=54, Y=211 [Confianza=0.80].
+2026-08-21 09:42:15,559 [INFO] 🔄 Buscando y haciendo clic repetidamente en 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) hasta que se cierre...
+2026-08-21 09:42:15,560 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:42:17,807 [WARNING]    ⚠️ No se pudo localizar en pantalla la imagen para 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' tras 2.0s.
+2026-08-21 09:42:17,808 [WARNING]    ⚠️ No se encontró 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' en pantalla.
+2026-08-21 09:42:17,818 [INFO] ⏳ Operación cerrada y confirmada. Esperando 10 segundos antes de cerrar el navegador...
+2026-08-21 09:42:17,819 [INFO]    Cerrando pestaña/navegador en 10 segundos...
+2026-08-21 09:42:18,821 [INFO]    Cerrando pestaña/navegador en 9 segundos...
+2026-08-21 09:42:19,823 [INFO]    Cerrando pestaña/navegador en 8 segundos...
+2026-08-21 09:42:20,823 [INFO]    Cerrando pestaña/navegador en 7 segundos...
+2026-08-21 09:42:21,824 [INFO]    Cerrando pestaña/navegador en 6 segundos...
+2026-08-21 09:42:22,825 [INFO]    Cerrando pestaña/navegador en 5 segundos...
+2026-08-21 09:42:23,826 [INFO]    Cerrando pestaña/navegador en 4 segundos...
+2026-08-21 09:42:24,827 [INFO]    Cerrando pestaña/navegador en 3 segundos...
+2026-08-21 09:42:25,828 [INFO]    Cerrando pestaña/navegador en 2 segundos...
+2026-08-21 09:42:26,829 [INFO]    Cerrando pestaña/navegador en 1 segundos...
+2026-08-21 09:42:27,831 [INFO] 🔒 Cerrando navegador (Ctrl+W)...
+2026-08-21 09:42:28,836 [INFO] 
+===========================================================================
+🚀 EJECUCIÓN VISUAL COMPLETADA (PASOS DE AUTOGUI)
+===========================================================================
+1. PASO 1 (Señal)    : 1short.png (SHORT)
+2. PASO 2 (Cierre)   : 2limitclose.png (Zona Derecha Inferior)
+3. PASO 3 (Confirmar): 3limitconfirm.png (Zona Central - Clics hasta cerrar)
+4. PASO FINAL        : Espera de 10s y cierre automático del navegador (Ctrl+W)
+===========================================================================
+💡 Estado: Secuencia visual y cierre de navegador finalizados exitosamente.
+===========================================================================
+
+2026-08-21 09:46:40,009 [INFO] 
+================================================================================
+🤖 BOT DE TRADING MARGEX - AUTOMÁTICO VISUAL (10:30 ART) [PYAUTOGUI]
+================================================================================
+📜 DESCRIPCIÓN Y ESTRATEGIA DE OPERACIÓN:
+--------------------------------------------------------------------------------
+• Objetivo: Operar la apertura de Wall Street / NY Stock Exchange (10:30 AM ART).
+• URL Plataforma : https://margex.com/app/trade?label=BTCUSD (Navegador Predeterminado del Sistema).
+• Motor Visual  : PyAutoGUI (Reconocimiento de imágenes PNG).
+• Vela de Señal  : Vela de 1 Minuto (1m) de las 10:30:00 AM ART.
+• Cálculo S/R    : 📊 VELAS DE 5 MINUTOS (5m).
+
+📈 LÓGICA DE ESTRATEGIA:
+• Si la vela de 1min de la apertura de NY cierra AL ALZA (Alcista / Verde):
+   ↳ Hacer un SHORT en la 1° Resistencia (R1) calculada en velas de 5min.
+   ↳ Take Profit (TP) en el 1° Soporte (S1) en velas de 5min.
+
+• Si la vela de 1min de la apertura de NY cierra A LA BAJA (Bajista / Roja):
+   ↳ Hacer un LONG en el 1° Soporte (S1) calculado en velas de 5min.
+   ↳ Take Profit (TP) en la 1° Resistencia (R1) en velas de 5min.
+
+⚡ SECUENCIA DE AUTOMATIZACIÓN EN PANTALLA (3 PASOS):
+• Paso 1: 1long.png (para LONG) / 1short.png (para SHORT)
+• Pausa (Modo TEST): ⏳ Espera de 1 minuto (60 segundos) tras la entrada
+• Paso 2: 2limitclose.png (Cerrar operación - Zona derecha inferior de la pantalla)
+• Paso 3: 3limitconfirm.png (Confirmar cierre - Zona central, clics repetidos hasta cerrar)
+• Paso Final: ⏳ Espera de 10 segundos tras el cierre y cierre automático del navegador (Ctrl+W)
+
+⚙️ CONFIGURACIÓN DE PARÁMETROS EN MARGEX:
+--------------------------------------------------------------------------------
+• Modo de Operación       : LIMIT
+• Margen / Apalancamiento : ISOLATED (Aislado) @ 60x
+• Tamaño de Orden        : $60.00 USD
+• Método S/R              : VELAS DE 5 MINUTOS (Puntos Pivote Clásicos 5m)
+• Modo Automatización    : ⚡ AUTOMÁTICO VISUAL POR IMÁGENES
+
+📅 CALENDARIO Y PROGRAMACIÓN:
+--------------------------------------------------------------------------------
+• Estado Actual     : Viernes 2026-08-21 09:46:40 ART
+• Filtro Fin de Sem.: ⛔ SÁBADOS Y DOMINGOS OMITIDOS (Mercados cerrados).
+• Próxima Apertura  : 🗓️ Viernes 2026-08-21 10:30:00 ART
+• Tiempo Restante   : ⏳ 43m 19s
+================================================================================
+
+2026-08-21 09:46:44,326 [INFO] ⚡ Ejecutando testeo automático visual...
+2026-08-21 09:46:44,326 [INFO] 🔍 Buscando velas 1m y 5m...
+2026-08-21 09:46:45,075 [INFO] [TEST INMEDIATO] Vela 1m actual en curso: 09:46:00 ART (Open=$77396.13, Precio Actual=$77305.99)
+2026-08-21 09:46:45,076 [INFO] ===========================================================================
+2026-08-21 09:46:45,077 [INFO] 📊 VELA 1m 10:30 ART (2026-08-21 09:46:00 ART)
+2026-08-21 09:46:45,078 [INFO]    • Open 1m : $77396.13 | Close 1m: $77305.99
+2026-08-21 09:46:45,078 [INFO] 📊 VELA 5m (09:45:00 ART)
+2026-08-21 09:46:45,079 [INFO]    • High 5m : $77477.24 | Low 5m: $77305.98 | Close 5m: $77305.99
+2026-08-21 09:46:45,080 [INFO]    📌 R1 (5m) : $77420.16
+2026-08-21 09:46:45,080 [INFO]    📌 S1 (5m) : $77248.90
+2026-08-21 09:46:45,081 [INFO] 💡 Estado de Vela 1m: BEARISH / ROJA (📉)
+2026-08-21 09:46:45,083 [INFO] 📄 Operación registrada exitosamente en margex.txt
+2026-08-21 09:46:45,083 [INFO] 🎯 Disparando automatización visual en el navegador...
+2026-08-21 09:46:45,084 [INFO] 🌐 Abriendo https://margex.com/app/trade?label=BTCUSD en el navegador predeterminado...
+2026-08-21 09:46:45,298 [INFO] ⏳ Esperando 5 segundos para que la página de Margex cargue completamente...
+2026-08-21 09:46:45,299 [INFO]    Iniciando automatización en pantalla en 5 segundos...
+2026-08-21 09:46:46,301 [INFO]    Iniciando automatización en pantalla en 4 segundos...
+2026-08-21 09:46:47,302 [INFO]    Iniciando automatización en pantalla en 3 segundos...
+2026-08-21 09:46:48,302 [INFO]    Iniciando automatización en pantalla en 2 segundos...
+2026-08-21 09:46:49,303 [INFO]    Iniciando automatización en pantalla en 1 segundos...
+2026-08-21 09:46:50,303 [INFO] ⚡ EJECUTANDO AUTOMATIZACIÓN DE PANTALLA CON RECONOCIMIENTO DE IMÁGENES:
+2026-08-21 09:46:50,304 [INFO]    • Señal           : LONG
+2026-08-21 09:46:50,305 [INFO]    • Modo Ejecución  : 🧪 TEST (Pausa de 1min entre Paso 1 y Paso 2)
+2026-08-21 09:46:50,312 [INFO] 🔍 Buscando elemento UI: 'Paso 1: Abrir Long (1long.png)' (1long.png, long.png, Long.png)...
+2026-08-21 09:46:50,412 [INFO]    ✅ 'Paso 1: Abrir Long (1long.png)' encontrado en X=77, Y=514 [Confianza=0.80].
+2026-08-21 09:46:51,416 [INFO] ⏳ [MODO TEST] Esperando 1 minuto (60 segundos) antes de ejecutar el Paso 2 (2limitclose.png)...
+2026-08-21 09:46:51,418 [INFO]    Continuando a Paso 2 en 60 segundos...
+2026-08-21 09:47:01,426 [INFO]    Continuando a Paso 2 en 50 segundos...
+2026-08-21 09:47:11,431 [INFO]    Continuando a Paso 2 en 40 segundos...
+2026-08-21 09:47:21,436 [INFO]    Continuando a Paso 2 en 30 segundos...
+2026-08-21 09:47:31,443 [INFO]    Continuando a Paso 2 en 20 segundos...
+2026-08-21 09:47:41,448 [INFO]    Continuando a Paso 2 en 10 segundos...
+2026-08-21 09:47:46,451 [INFO]    Continuando a Paso 2 en 5 segundos...
+2026-08-21 09:47:47,452 [INFO]    Continuando a Paso 2 en 4 segundos...
+2026-08-21 09:47:48,453 [INFO]    Continuando a Paso 2 en 3 segundos...
+2026-08-21 09:47:49,454 [INFO]    Continuando a Paso 2 en 2 segundos...
+2026-08-21 09:47:50,455 [INFO]    Continuando a Paso 2 en 1 segundos...
+2026-08-21 09:47:51,455 [INFO] 🔍 Buscando elemento UI: 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' (2limitclose.png, limitclose.png, Limitclose.png, LimitClose.png) (Región prioritaria=(576, 324, 1344, 756))...
+2026-08-21 09:47:51,553 [INFO]    ✅ 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' encontrado en X=1866, Y=914 [Confianza=0.80].
+2026-08-21 09:47:52,562 [INFO] 🔄 Buscando y haciendo clic repetidamente en 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) hasta que se cierre...
+2026-08-21 09:47:52,562 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:47:52,631 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' encontrado en X=1038, Y=789 [Confianza=0.80].
+2026-08-21 09:47:53,645 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 2)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:47:55,899 [WARNING]    ⚠️ No se pudo localizar en pantalla la imagen para 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 2)' tras 2.0s.
+2026-08-21 09:47:55,899 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' ya no está visible en pantalla (se cerró exitosamente tras 1 clic(s)).
+2026-08-21 09:47:55,901 [INFO] ⏳ Operación cerrada y confirmada. Esperando 10 segundos antes de cerrar el navegador...
+2026-08-21 09:47:55,907 [INFO]    Cerrando pestaña/navegador en 10 segundos...
+2026-08-21 09:47:56,908 [INFO]    Cerrando pestaña/navegador en 9 segundos...
+2026-08-21 09:47:57,909 [INFO]    Cerrando pestaña/navegador en 8 segundos...
+2026-08-21 09:47:58,910 [INFO]    Cerrando pestaña/navegador en 7 segundos...
+2026-08-21 09:47:59,911 [INFO]    Cerrando pestaña/navegador en 6 segundos...
+2026-08-21 09:48:00,912 [INFO]    Cerrando pestaña/navegador en 5 segundos...
+2026-08-21 09:48:01,913 [INFO]    Cerrando pestaña/navegador en 4 segundos...
+2026-08-21 09:48:02,914 [INFO]    Cerrando pestaña/navegador en 3 segundos...
+2026-08-21 09:48:03,915 [INFO]    Cerrando pestaña/navegador en 2 segundos...
+2026-08-21 09:48:04,916 [INFO]    Cerrando pestaña/navegador en 1 segundos...
+2026-08-21 09:48:05,916 [INFO] 🔒 Cerrando navegador (Ctrl+W)...
+2026-08-21 09:48:06,919 [INFO] 
+===========================================================================
+🚀 EJECUCIÓN VISUAL COMPLETADA (PASOS DE AUTOGUI)
+===========================================================================
+1. PASO 1 (Señal)    : 1long.png (LONG)
+2. PASO 2 (Cierre)   : 2limitclose.png (Zona Derecha Inferior)
+3. PASO 3 (Confirmar): 3limitconfirm.png (Zona Central - Clics hasta cerrar)
+4. PASO FINAL        : Espera de 10s y cierre automático del navegador (Ctrl+W)
+===========================================================================
+💡 Estado: Secuencia visual y cierre de navegador finalizados exitosamente.
+===========================================================================
+
+2026-08-21 09:55:02,912 [INFO] 
+================================================================================
+🤖 BOT DE TRADING MARGEX - AUTOMÁTICO VISUAL (10:30 ART) [PYAUTOGUI]
+================================================================================
+📜 DESCRIPCIÓN Y ESTRATEGIA DE OPERACIÓN:
+--------------------------------------------------------------------------------
+• Objetivo: Operar la apertura de Wall Street / NY Stock Exchange (10:30 AM ART).
+• URL Plataforma : https://margex.com/app/trade?label=BTCUSD (Navegador Predeterminado del Sistema).
+• Motor Visual  : PyAutoGUI (Reconocimiento de imágenes PNG).
+• Vela de Señal  : Vela de 1 Minuto (1m) de las 10:30:00 AM ART.
+• Cálculo S/R    : 📊 VELAS DE 5 MINUTOS (5m).
+
+📈 LÓGICA DE ESTRATEGIA:
+• Si la vela de 1min de la apertura de NY cierra AL ALZA (Alcista / Verde):
+   ↳ Hacer un SHORT en la 1° Resistencia (R1) calculada en velas de 5min.
+   ↳ Take Profit (TP) en el 1° Soporte (S1) en velas de 5min.
+
+• Si la vela de 1min de la apertura de NY cierra A LA BAJA (Bajista / Roja):
+   ↳ Hacer un LONG en el 1° Soporte (S1) calculado en velas de 5min.
+   ↳ Take Profit (TP) en la 1° Resistencia (R1) en velas de 5min.
+
+⚡ SECUENCIA DE AUTOMATIZACIÓN EN PANTALLA (3 PASOS):
+• Paso 1: 1long.png (para LONG) / 1short.png (para SHORT)
+• Pausa (Modo TEST): ⏳ Espera de 1 minuto (60 segundos) tras la entrada
+• Paso 2: 2limitclose.png (Cerrar operación - Zona derecha inferior de la pantalla)
+• Paso 3: 3limitconfirm.png (Confirmar cierre - Zona central, clics repetidos hasta cerrar)
+• Paso Final: ⏳ Espera de 10 segundos tras el cierre y cierre automático del navegador (Ctrl+W)
+
+⚙️ CONFIGURACIÓN DE PARÁMETROS EN MARGEX:
+--------------------------------------------------------------------------------
+• Modo de Operación       : LIMIT
+• Margen / Apalancamiento : ISOLATED (Aislado) @ 60x
+• Tamaño de Orden        : $60.00 USD
+• Método S/R              : VELAS DE 5 MINUTOS (Puntos Pivote Clásicos 5m)
+• Modo Automatización    : ⚡ AUTOMÁTICO VISUAL POR IMÁGENES
+
+📅 CALENDARIO Y PROGRAMACIÓN:
+--------------------------------------------------------------------------------
+• Estado Actual     : Viernes 2026-08-21 09:55:02 ART
+• Filtro Fin de Sem.: ⛔ SÁBADOS Y DOMINGOS OMITIDOS (Mercados cerrados).
+• Próxima Apertura  : 🗓️ Viernes 2026-08-21 10:30:00 ART
+• Tiempo Restante   : ⏳ 34m 57s
+================================================================================
+
+2026-08-21 09:55:05,112 [INFO] ⚡ Ejecutando testeo automático visual...
+2026-08-21 09:55:05,118 [INFO] 🔍 Buscando velas 1m y 5m...
+2026-08-21 09:55:05,894 [INFO] [TEST INMEDIATO] Vela 1m actual en curso: 09:55:00 ART (Open=$77174.00, Precio Actual=$77174.02)
+2026-08-21 09:55:05,895 [INFO] ===========================================================================
+2026-08-21 09:55:05,898 [INFO] 📊 VELA 1m 10:30 ART (2026-08-21 09:55:00 ART)
+2026-08-21 09:55:05,905 [INFO]    • Open 1m : $77174.00 | Close 1m: $77174.02
+2026-08-21 09:55:05,905 [INFO] 📊 VELA 5m (09:55:00 ART)
+2026-08-21 09:55:05,906 [INFO]    • High 5m : $77174.02 | Low 5m: $77173.99 | Close 5m: $77174.02
+2026-08-21 09:55:05,907 [INFO]    📌 R1 (5m) : $77174.03
+2026-08-21 09:55:05,907 [INFO]    📌 S1 (5m) : $77174.00
+2026-08-21 09:55:05,908 [INFO] 💡 Estado de Vela 1m: BULLISH / VERDE (📈)
+2026-08-21 09:55:05,909 [INFO] 📄 Operación registrada exitosamente en margex.txt
+2026-08-21 09:55:05,909 [INFO] 🎯 Disparando automatización visual en el navegador...
+2026-08-21 09:55:05,909 [INFO] 🌐 Abriendo https://margex.com/app/trade?label=BTCUSD en el navegador predeterminado...
+2026-08-21 09:55:06,121 [INFO] ⏳ Esperando 5 segundos para que la página de Margex cargue completamente...
+2026-08-21 09:55:11,126 [INFO] ⚡ EJECUTANDO AUTOMATIZACIÓN DE PANTALLA CON RECONOCIMIENTO DE IMÁGENES:
+2026-08-21 09:55:11,126 [INFO]    • Señal           : SHORT
+2026-08-21 09:55:11,127 [INFO]    • Modo Ejecución  : 🧪 TEST (Pausa de 1min entre Paso 1 y Paso 2)
+2026-08-21 09:55:11,127 [INFO] 🔍 Buscando elemento UI: 'Paso 1: Abrir Short (1short.png)' (1short.png, short.png, Short.png)...
+2026-08-21 09:55:11,216 [INFO]    ✅ 'Paso 1: Abrir Short (1short.png)' encontrado en X=209, Y=514 [Confianza=0.80].
+2026-08-21 09:55:12,233 [INFO] ⏳ [MODO TEST] Esperando 1 minuto (60 segundos) antes de ejecutar el Paso 2 (2limitclose.png)...
+2026-08-21 09:56:12,280 [INFO] 🔍 Buscando elemento UI: 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' (2limitclose.png, limitclose.png, Limitclose.png, LimitClose.png) (Región prioritaria=(576, 324, 1344, 756))...
+2026-08-21 09:56:12,352 [INFO]    ✅ 'Paso 2: Cerrar operación (2limitclose.png) [Zona Derecha Inferior]' encontrado en X=1866, Y=914 [Confianza=0.80].
+2026-08-21 09:56:13,362 [INFO] 🔄 Buscando y haciendo clic repetidamente en 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) hasta que se cierre...
+2026-08-21 09:56:13,363 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:56:13,428 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 1)' encontrado en X=1038, Y=789 [Confianza=0.80].
+2026-08-21 09:56:14,446 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 2)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:56:14,517 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 2)' encontrado en X=1038, Y=789 [Confianza=0.80].
+2026-08-21 09:56:15,530 [INFO] 🔍 Buscando elemento UI: 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 3)' (3limitconfirm.png, limitconfirm.png, Limitconfirm.png, LimitConfirm.png) (Región prioritaria=(384, 216, 1152, 648))...
+2026-08-21 09:56:17,698 [WARNING]    ⚠️ No se pudo localizar en pantalla la imagen para 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central] (clic 3)' tras 2.0s.
+2026-08-21 09:56:17,699 [INFO]    ✅ 'Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]' ya no está visible en pantalla (se cerró exitosamente tras 2 clic(s)).
+2026-08-21 09:56:17,704 [INFO] ⏳ Operación cerrada y confirmada. Esperando 10 segundos antes de cerrar el navegador...
+2026-08-21 09:56:27,718 [INFO] 🔒 Cerrando navegador (Ctrl+W)...
+2026-08-21 09:56:28,721 [INFO] 
+===========================================================================
+🚀 EJECUCIÓN VISUAL COMPLETADA (PASOS DE AUTOGUI)
+===========================================================================
+1. PASO 1 (Señal)    : 1short.png (SHORT)
+2. PASO 2 (Cierre)   : 2limitclose.png (Zona Derecha Inferior)
+3. PASO 3 (Confirmar): 3limitconfirm.png (Zona Central - Clics hasta cerrar)
+4. PASO FINAL        : Espera de 10s y cierre automático del navegador (Ctrl+W)
+===========================================================================
+💡 Estado: Secuencia visual y cierre de navegador finalizados exitosamente.
+===========================================================================
+
+2026-08-21 09:56:28,722 [INFO] ⏳ Iniciando monitoreo y contador regresivo en tiempo real para la próxima ejecución...
