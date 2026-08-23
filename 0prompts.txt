@@ -1,3 +1,48 @@
-Descripcion y estrategia de operacion:
-Si la vela de 1min de la apertura de la bolsa de new york cierra al alza, hacer un short en la primera resistencia calculada en velas de 5min, y el TP en el primer soporte en velas de 5min.
-Si la vela de 1min de la apertura de la bolsa de new york cierra a la baja, hacer un long en el primer soporte calculada en velas de 5min, y el TP en la primer resistencia en velas de 5min.
+Descripcion:
+Objetivo: operar la apertura de wall street new york 10:30 hs horario Buenos Aires
+Url: https://margex.com/app/trade?label=BTCUSD en el Navegador Predeterminado del Sistema
+Motor visual: libreria PyAutoGUI utilizando Reconocimiento de imágenes PNG
+Vela de apertura: vela de 1min de la apertura de la bolsa de new york
+Metodo soporte resistencia: velas de 5min puntos pivotes clasicos
+
+Parametros preconfigurados:
+Modo de operacion: Limit
+Margen apalancamiento: Isolated aislado 60x
+Tamaño de la orden: 60 usd
+
+Estrategia de operacion:
+Si la vela de 1min de la apertura cierra al alza: 
+1) clic en el centro del cuadro de limitprice.png que esta en el cuadrante izquierdo de la pantalla
+2) borrar numero con backspace y colocar numero primera resistencia calculada en velas de 5min sin decimales
+3) clic short.png
+4) clic activeorders.png en cuadrante izquierdo inferior de la pantalla
+5) clic add.png en el cuadrante izquiero inferior de la pantalla
+6) clic settakeprofit.png en cuadrante izquierdo inferior de la pantalla
+7) clic en centro del cuadro de price.png en zona central de la pantalla
+8) colocar numero primer soporte calculada en velas de 5min sin decimales
+9) clic confirm.png y luego presionar tecla esc
+10) esperar 10 seg y cerrar el navegador
+
+Si la vela de 1min de apertura cierra a la baja: 
+1) clic en el centro del cuadro de limitprice.png que esta en el cuadrante izquierdo de la pantalla
+2) borrar numero con backspace y colocar numero primer soporte calculado en velas de 5min sin decimales
+3) clic long.png
+4) clic activeorders.png en cuadrante izquierdo inferior de la pantalla
+5) clic add.png en el cuadrante izquiero inferior de la pantalla
+6) clic settakeprofit.png en cuadrante izquierdo inferior de la pantalla
+7) clic en centro del cuadro de price.png en zona central de la pantalla
+8) colocar numero primera resistencia calculada en velas de 5min sin decimales
+9) clic confirm.png y luego presionar tecla esc
+10) esperar 10 seg y cerrar el navegador
+
+Estrategia de operacion test:
+1) abrir navegador y esperar el cierre de la vela actual de 1min
+2) simular como si la vela actual fuera la vela de apertura
+
+Calendario:
+Sabados y domingos omitido: mercado cerrado
+Dia y fecha actual: 
+Proxima apertura: 
+Tiempo restante:
+
+
