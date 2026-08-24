@@ -11,33 +11,41 @@ Margen apalancamiento: Isolated aislado 60x
 Tamaño de la orden: 60 usd
 
 Estrategia de operacion:
-Si la vela de 1min de la apertura cierra al alza: 
+Si la vela de 1min de la apertura es una vela verde: 
 1) clic en el centro del cuadro de limitprice.png que esta en el cuadrante izquierdo de la pantalla
 2) borrar numero con backspace y colocar numero primera resistencia calculada en velas de 5min sin decimales
-3) clic short.png
+3) clic short.png en el cuadrante izquierdo
 4) clic activeorders.png en cuadrante izquierdo inferior de la pantalla
 5) clic add.png en el cuadrante izquiero inferior de la pantalla
 6) clic settakeprofit.png en cuadrante izquierdo inferior de la pantalla
 7) clic en centro del cuadro de price.png en zona central de la pantalla
 8) colocar numero primer soporte calculada en velas de 5min sin decimales
 9) clic confirm.png y luego presionar tecla esc
-10) esperar 10 seg y cerrar el navegador
+10) clic sl.png en el cuadrante izquierdo inferior
+11) clic en centro del cuadro de price.png en zona central de la pantalla
+12) colocar numero primera resistencia +300 calculada en velas de 5min sin decimales
+13) clic confirm.png y luego presionar tecla esc
+14) esperar 30 min y cerrar el navegador
 
-Si la vela de 1min de apertura cierra a la baja: 
+Si la vela de 1min de apertura es una vela roja: 
 1) clic en el centro del cuadro de limitprice.png que esta en el cuadrante izquierdo de la pantalla
 2) borrar numero con backspace y colocar numero primer soporte calculado en velas de 5min sin decimales
-3) clic long.png
+3) clic long.png en el cuadrante izquierdo
 4) clic activeorders.png en cuadrante izquierdo inferior de la pantalla
 5) clic add.png en el cuadrante izquiero inferior de la pantalla
 6) clic settakeprofit.png en cuadrante izquierdo inferior de la pantalla
 7) clic en centro del cuadro de price.png en zona central de la pantalla
 8) colocar numero primera resistencia calculada en velas de 5min sin decimales
 9) clic confirm.png y luego presionar tecla esc
-10) esperar 10 seg y cerrar el navegador
+10) clic sl.png en el cuadrante izquierdo inferior
+11) clic en centro del cuadro de price.png en zona central de la pantalla
+12) colocar numero primer soporte -300 calculada en velas de 5min sin decimales
+13) clic confirm.png y luego presionar tecla esc
+14) esperar 30 min y cerrar el navegador
 
 Estrategia de operacion test:
-1) abrir navegador y esperar el cierre de la vela actual de 1min
-2) simular como si la vela actual fuera la vela de apertura
+1) abrir navegador
+2) simular como si la vela actual fuera de la vela de apertura
 
 Calendario:
 Sabados y domingos omitido: mercado cerrado

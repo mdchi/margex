@@ -10,3 +10,12 @@ Fecha: 2026-08-22 | Hora: 17:06:00 ART | Tipo: SHORT | Precio Entrada: $77405.66
 Fecha: 2026-08-22 | Hora: 17:13:00 ART | Tipo: LONG  | Precio Entrada: $77423.35 | Precio Salida: $77447.23
 Fecha: 2026-08-22 | Hora: 17:17:00 ART | Tipo: LONG  | Precio Entrada: $77385.78 | Precio Salida: $77422.87
 Fecha: 2026-08-22 | Hora: 17:46:00 ART | Tipo: LONG  | Precio Entrada: $77349.92 | Precio Salida: $77372.36
+Fecha: 2026-08-23 | Hora: 13:18:00 ART | Tipo: SHORT | Precio Entrada: $77309.09 | Precio Salida: $77243.85
+Fecha: 2026-08-23 | Hora: 13:38:00 ART | Tipo: SHORT | Precio Entrada: $77393.82 | Take Profit: $77298.83 | Stop Loss: $77693.82
+Fecha: 2026-08-23 | Hora: 13:44:00 ART | Tipo: SHORT | Precio Entrada: $77446.29 | Take Profit: $77376.75 | Stop Loss: $77746.29
+Fecha: 2026-08-24 | Hora: 09:33:00 ART | Tipo: LONG  | Precio Entrada: $78356.94 | Take Profit: $78662.36 | Stop Loss: $78056.94
+Fecha: 2026-08-24 | Hora: 09:42:00 ART | Tipo: SHORT | Precio Entrada: $78830.59 | Take Profit: $78653.51 | Stop Loss: $79130.59
+Fecha: 2026-08-24 | Hora: 09:48:00 ART | Tipo: SHORT | Precio Entrada: $78982.68 | Take Profit: $78731.43 | Stop Loss: $79282.68
+Fecha: 2026-08-24 | Hora: 10:10:00 ART | Tipo: SHORT | Precio Entrada: $79237.52 | Take Profit: $79233.74 | Stop Loss: $79537.52
+Fecha: 2026-08-24 | Hora: 10:16:00 ART | Tipo: LONG  | Precio Entrada: $78778.26 | Take Profit: $79128.79 | Stop Loss: $78478.26
+Fecha: 2026-08-24 | Hora: 10:17:00 ART | Tipo: SHORT | Precio Entrada: $79149.78 | Take Profit: $78796.98 | Stop Loss: $79449.78

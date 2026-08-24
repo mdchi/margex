@@ -97,13 +97,13 @@ DIAS_SEMANA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", 
 
 
 def get_next_ny_open_art(now_art: datetime = None) -> tuple[datetime, str]:
-    """Calcula la fecha y hora de la próxima apertura de New York a las 10:30 AM ART (Lunes-Viernes)."""
+    """Calcula la fecha y hora de la próxima apertura de New York a las 10:30:45 AM ART (Lunes-Viernes)."""
     if now_art is None:
         now_art = datetime.now(timezone.utc).astimezone(ART_TZ)
 
     target_date = now_art.date()
 
-    if now_art.weekday() < 5 and now_art.time() >= datetime.strptime("10:31:00", "%H:%M:%S").time():
+    if now_art.weekday() < 5 and now_art.time() >= datetime.strptime("10:30:46", "%H:%M:%S").time():
         target_date += timedelta(days=1)
 
     while target_date.weekday() >= 5:  # 5 = Sábado, 6 = Domingo
@@ -111,7 +111,7 @@ def get_next_ny_open_art(now_art: datetime = None) -> tuple[datetime, str]:
 
     target_dt = datetime.combine(
         target_date,
-        datetime.strptime("10:30:00", "%H:%M:%S").time()
+        datetime.strptime("10:30:45", "%H:%M:%S").time()
     ).replace(tzinfo=ART_TZ)
 
     time_diff = target_dt - now_art
@@ -137,15 +137,15 @@ def get_next_ny_open_art(now_art: datetime = None) -> tuple[datetime, str]:
     return target_dt, countdown_str
 
 
-def log_operation_to_txt(trade_action: str, entry_price: float, exit_price: float, dt_art: datetime = None, filename: str = "margex.txt"):
-    """Guarda un registro detallado de cada operación (fecha, hora, tipo, precio de entrada y salida) en margex.txt."""
+def log_operation_to_txt(trade_action: str, entry_price: float, exit_price: float, sl_price: float = 0.0, dt_art: datetime = None, filename: str = "margex.txt"):
+    """Guarda un registro detallado de cada operación (fecha, hora, tipo, precio de entrada, TP y SL) en margex.txt."""
     if dt_art is None:
         dt_art = datetime.now(timezone.utc).astimezone(ART_TZ)
 
     fecha_str = dt_art.strftime("%Y-%m-%d")
     hora_str = dt_art.strftime("%H:%M:%S ART")
 
-    line = f"Fecha: {fecha_str} | Hora: {hora_str} | Tipo: {trade_action:<5} | Precio Entrada: ${entry_price:.2f} | Precio Salida: ${exit_price:.2f}\n"
+    line = f"Fecha: {fecha_str} | Hora: {hora_str} | Tipo: {trade_action:<5} | Precio Entrada: ${entry_price:.2f} | Take Profit: ${exit_price:.2f} | Stop Loss: ${sl_price:.2f}\n"
 
     try:
         base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -212,21 +212,41 @@ Margen apalancamiento: Isolated aislado 60x
 Tamaño de la orden: 60 usd
 
 Estrategia de operacion:
-Si la vela de 1min de la apertura cierra al alza: 
-1) hacer short en la primera resistencia calculada en velas de 5min = 1short.png en cuadrante izquierdo de la pantalla
-2) el TP en el primer soporte en velas de 5min = 2limitclose.png en cuadrante derecho inferior de la pantalla
-3) confirmar cierre = 3limitconfirm.png en zona central de la pantalla
-4) esperar 10 seg y cerrar el navegador
+Si la vela de 1min de la apertura es una vela verde: 
+1) clic en el centro del cuadro de limitprice.png que esta en el cuadrante izquierdo de la pantalla
+2) borrar numero con backspace y colocar numero primera resistencia calculada en velas de 5min sin decimales
+3) clic short.png en el cuadrante izquierdo
+4) clic activeorders.png en cuadrante izquierdo inferior de la pantalla
+5) clic add.png en el cuadrante izquiero inferior de la pantalla
+6) clic settakeprofit.png en cuadrante izquierdo inferior de la pantalla
+7) clic en centro del cuadro de price.png en zona central de la pantalla
+8) colocar numero primer soporte calculada en velas de 5min sin decimales
+9) clic confirm.png y luego presionar tecla esc
+10) clic sl.png en el cuadrante izquierdo inferior
+11) clic en centro del cuadro de price.png en zona central de la pantalla
+12) colocar numero primera resistencia +300 calculada en velas de 5min sin decimales
+13) clic confirm.png y luego presionar tecla esc
+14) esperar 30 min y cerrar el navegador
 
-Si la vela de 1min de apertura cierra a la baja: 
-1) hacer long en el primer soporte calculada en velas de 5min = 1long.png en cuadrante izquierdo de la pantalla
-2) el TP en la primer resistencia en velas de 5min = 2limitclose.png en cuadrante derecho inferior de la pantalla
-3) confirmar cierre = 3limitconfirm.png en zona central de la pantalla
-4) esperar 10 seg y cerrar el navegador
+Si la vela de 1min de apertura es una vela roja: 
+1) clic en el centro del cuadro de limitprice.png que esta en el cuadrante izquierdo de la pantalla
+2) borrar numero con backspace y colocar numero primer soporte calculado en velas de 5min sin decimales
+3) clic long.png en el cuadrante izquierdo
+4) clic activeorders.png en cuadrante izquierdo inferior de la pantalla
+5) clic add.png en el cuadrante izquiero inferior de la pantalla
+6) clic settakeprofit.png en cuadrante izquierdo inferior de la pantalla
+7) clic en centro del cuadro de price.png en zona central de la pantalla
+8) colocar numero primera resistencia calculada en velas de 5min sin decimales
+9) clic confirm.png y luego presionar tecla esc
+10) clic sl.png en el cuadrante izquierdo inferior
+11) clic en centro del cuadro de price.png en zona central de la pantalla
+12) colocar numero primer soporte -300 calculada en velas de 5min sin decimales
+13) clic confirm.png y luego presionar tecla esc
+14) esperar 30 min y cerrar el navegador
 
 Estrategia de operacion test:
-1) abrir navegador y esperar el cierre de la vela actual de 1min
-2) simular como si la vela actual fuera la vela de apertura
+1) abrir navegador
+2) simular como si la vela actual fuera de la vela de apertura
 
 Calendario:
 Sabados y domingos omitido: mercado cerrado
@@ -306,6 +326,15 @@ class PyAutoGUIAutomationEngine:
             return None
 
     @classmethod
+    def get_bottom_left_region(cls):
+        """Calcula el cuadrante izquierdo inferior de la pantalla (left, top, width, height)."""
+        try:
+            sw, sh = pyautogui.size()
+            return (0, int(sh * 0.40), int(sw * 0.50), int(sh * 0.60))
+        except Exception:
+            return None
+
+    @classmethod
     def get_bottom_right_region(cls):
         """Calcula el cuadrante derecho inferior de la pantalla (left, top, width, height)."""
         try:
@@ -322,6 +351,21 @@ class PyAutoGUIAutomationEngine:
             return (int(sw * 0.25), int(sh * 0.25), int(sw * 0.50), int(sh * 0.50))
         except Exception:
             return None
+
+    @classmethod
+    def clear_and_type_number(cls, number_val, description: str):
+        """Borra la entrada existente con backspace e ingresa el número sin decimales."""
+        num_str = str(int(round(number_val)))
+        logger.info(f"   ⌨️ Escribiendo valor {num_str} ({description})...")
+        pyautogui.hotkey('ctrl', 'a')
+        time.sleep(0.1)
+        pyautogui.press('backspace')
+        time.sleep(0.1)
+        for _ in range(10):
+            pyautogui.press('backspace')
+        time.sleep(0.1)
+        pyautogui.write(num_str, interval=0.05)
+        time.sleep(0.3)
 
     @classmethod
     def find_and_click_image(cls, image_names, description: str, timeout: float = 8.0, confidence: float = 0.8, click: bool = True, wait_after: float = 0.5, region: tuple = None):
@@ -399,63 +443,151 @@ class PyAutoGUIAutomationEngine:
         return False
 
     @classmethod
-    def execute_visual_trade(cls, trade_action: str, entry_price: float = 0.0, tp_price: float = 0.0, amount_usd: float = 60.0, test_mode: bool = False, browser_already_open: bool = False):
-        """Abre la plataforma en el navegador (si no se abrió previamente) y ejecuta la secuencia visual con PyAutoGUI."""
+    def execute_visual_trade(cls, trade_action: str, entry_price: float = 0.0, tp_price: float = 0.0, sl_price: float = 0.0, amount_usd: float = 60.0, test_mode: bool = False, browser_already_open: bool = False):
+        """Abre la plataforma en el navegador (si no se abrió previamente) y ejecuta la secuencia visual de 14 pasos con PyAutoGUI."""
         if not browser_already_open:
             logger.info(f"🌐 Abriendo {MARGEX_TRADE_URL} en el navegador predeterminado...")
             webbrowser.open(MARGEX_TRADE_URL)
             logger.info("⏳ Esperando 5 segundos para que la página de Margex cargue completamente...")
             single_line_wait(5, prefix="⏳ Carga de página Margex")
 
-        logger.info("⚡ EJECUTANDO AUTOMATIZACIÓN DE PANTALLA CON RECONOCIMIENTO DE IMÁGENES:")
-        logger.info(f"   • Señal           : {trade_action}")
+        limit_price_int = int(round(entry_price))
+        tp_price_int = int(round(tp_price))
+        sl_price_int = int(round(sl_price))
+
+        logger.info("⚡ EJECUTANDO AUTOMATIZACIÓN DE PANTALLA CON RECONOCIMIENTO DE IMÁGENES (14 PASOS):")
+        logger.info(f"   • Operación       : {trade_action}")
+        logger.info(f"   • Precio Limit    : ${limit_price_int}")
+        logger.info(f"   • Take Profit     : ${tp_price_int}")
+        logger.info(f"   • Stop Loss       : ${sl_price_int}")
 
         old_failsafe = pyautogui.FAILSAFE
         try:
             pyautogui.FAILSAFE = True
             region_left = cls.get_left_quadrant_region()
-            region_bottom_right = cls.get_bottom_right_region()
+            region_bottom_left = cls.get_bottom_left_region()
             region_center = cls.get_center_region()
 
-            # Paso 1: 1long.png para LONG, 1short.png para SHORT (Cuadrante Izquierdo)
-            if trade_action == "LONG":
+            # 1) Clic en el centro del cuadro de limitprice.png que está en el cuadrante izquierdo de la pantalla
+            cls.find_and_click_image(
+                ['limitprice.png'],
+                description="Paso 1: Clic en limitprice.png [Cuadrante Izquierdo]",
+                timeout=10.0,
+                confidence=0.8,
+                region=region_left
+            )
+
+            # 2) Borrar número con backspace y colocar número primera resistencia / soporte sin decimales
+            logger.info(f"Paso 2: Borrando e ingresando precio limit sin decimales (${limit_price_int})...")
+            cls.clear_and_type_number(limit_price_int, "Precio Limit")
+
+            # 3) Clic short.png o long.png
+            if trade_action == "SHORT":
                 cls.find_and_click_image(
-                    ['1long.png', 'long.png', 'Long.png'],
-                    description="Paso 1: Abrir Long (1long.png) [Cuadrante Izquierdo]",
-                    timeout=10.0,
+                    ['short.png', '1short.png'],
+                    description="Paso 3: Clic en short.png",
+                    timeout=8.0,
                     confidence=0.8,
                     region=region_left
                 )
             else:
                 cls.find_and_click_image(
-                    ['1short.png', 'short.png', 'Short.png'],
-                    description="Paso 1: Abrir Short (1short.png) [Cuadrante Izquierdo]",
-                    timeout=10.0,
+                    ['long.png', '1long.png'],
+                    description="Paso 3: Clic en long.png",
+                    timeout=8.0,
                     confidence=0.8,
                     region=region_left
                 )
 
-            # Paso 2: 2limitclose.png para cerrar la operación (Cuadrante Derecho Inferior)
+            # 4) Clic activeorders.png en cuadrante izquierdo inferior de la pantalla
             cls.find_and_click_image(
-                ['2limitclose.png', 'limitclose.png', 'Limitclose.png', 'LimitClose.png'],
-                description="Paso 2: Cerrar operación (2limitclose.png) [Cuadrante Derecho Inferior]",
-                timeout=10.0,
+                ['activeorders.png'],
+                description="Paso 4: Clic en activeorders.png [Cuadrante Izquierdo Inferior]",
+                timeout=8.0,
                 confidence=0.8,
-                region=region_bottom_right
+                region=region_bottom_left
             )
 
-            # Paso 3: 3limitconfirm.png para confirmar el cierre (Zona Central) - Un solo clic
+            # 5) Clic add.png en el cuadrante izquierdo inferior de la pantalla
             cls.find_and_click_image(
-                ['3limitconfirm.png', 'limitconfirm.png', 'Limitconfirm.png', 'LimitConfirm.png'],
-                description="Paso 3: Confirmar cierre (3limitconfirm.png) [Zona Central]",
-                timeout=10.0,
+                ['add.png'],
+                description="Paso 5: Clic en add.png [Cuadrante Izquierdo Inferior]",
+                timeout=8.0,
+                confidence=0.8,
+                region=region_bottom_left
+            )
+
+            # 6) Clic settakeprofit.png en cuadrante izquierdo inferior de la pantalla
+            cls.find_and_click_image(
+                ['settakeprofit.png'],
+                description="Paso 6: Clic en settakeprofit.png [Cuadrante Izquierdo Inferior]",
+                timeout=8.0,
+                confidence=0.8,
+                region=region_bottom_left
+            )
+
+            # 7) Clic en centro del cuadro de price.png en zona central de la pantalla
+            cls.find_and_click_image(
+                ['price.png'],
+                description="Paso 7: Clic en price.png [Zona Central]",
+                timeout=8.0,
                 confidence=0.8,
                 region=region_center
             )
 
-            # Paso 4: Esperar 10 segundos y cerrar el navegador
-            logger.info("⏳ Operación cerrada y confirmada. Esperando 10 segundos antes de cerrar el navegador...")
-            single_line_wait(10, prefix="⏳ Cerrando pestaña/navegador en")
+            # 8) Colocar número primer soporte / resistencia sin decimales
+            logger.info(f"Paso 8: Borrando e ingresando precio Take Profit sin decimales (${tp_price_int})...")
+            cls.clear_and_type_number(tp_price_int, "Precio Take Profit")
+
+            # 9) Clic confirm.png y luego presionar tecla esc
+            cls.find_and_click_image(
+                ['confirm.png', '3limitconfirm.png'],
+                description="Paso 9: Clic en confirm.png [Zona Central]",
+                timeout=8.0,
+                confidence=0.8,
+                region=region_center
+            )
+            logger.info("Paso 9 (cont): Presionando tecla ESC...")
+            pyautogui.press('esc')
+            time.sleep(0.5)
+
+            # 10) Clic sl.png en el cuadrante izquierdo inferior
+            cls.find_and_click_image(
+                ['sl.png'],
+                description="Paso 10: Clic en sl.png [Cuadrante Izquierdo Inferior]",
+                timeout=8.0,
+                confidence=0.8,
+                region=region_bottom_left
+            )
+
+            # 11) Clic en centro del cuadro de price.png en zona central de la pantalla
+            cls.find_and_click_image(
+                ['price.png'],
+                description="Paso 11: Clic en price.png [Zona Central]",
+                timeout=8.0,
+                confidence=0.8,
+                region=region_center
+            )
+
+            # 12) Colocar número R1 + 300 o S1 - 300 calculada en velas de 5min sin decimales
+            logger.info(f"Paso 12: Borrando e ingresando precio Stop Loss sin decimales (${sl_price_int})...")
+            cls.clear_and_type_number(sl_price_int, "Precio Stop Loss")
+
+            # 13) Clic confirm.png y luego presionar tecla esc
+            cls.find_and_click_image(
+                ['confirm.png', '3limitconfirm.png'],
+                description="Paso 13: Clic en confirm.png [Zona Central]",
+                timeout=8.0,
+                confidence=0.8,
+                region=region_center
+            )
+            logger.info("Paso 13 (cont): Presionando tecla ESC...")
+            pyautogui.press('esc')
+            time.sleep(0.5)
+
+            # 14) Esperar 30 min y cerrar el navegador
+            logger.info("Paso 14: Esperando 30 minutos (1800 segundos) antes de cerrar el navegador...")
+            single_line_wait(1800, prefix="⏳ Cerrando navegador en")
 
             logger.info("🔒 Cerrando navegador (Ctrl+W)...")
             pyautogui.hotkey('ctrl', 'w')
@@ -468,14 +600,24 @@ class PyAutoGUIAutomationEngine:
 
         ficha = f"""
 ===========================================================================
-🚀 EJECUCIÓN VISUAL COMPLETADA (PASOS DE AUTOGUI)
+🚀 EJECUCIÓN VISUAL COMPLETADA (14 PASOS DE AUTOGUI)
 ===========================================================================
-1. PASO 1 (Señal)    : {'1long.png (LONG)' if trade_action == 'LONG' else '1short.png (SHORT)'}
-2. PASO 2 (Cierre)   : 2limitclose.png (Cuadrante Derecho Inferior)
-3. PASO 3 (Confirmar): 3limitconfirm.png (Zona Central - Un solo clic)
-4. PASO FINAL        : Espera de 10s y cierre automático del navegador (Ctrl+W)
+1. Paso 1: Clic limitprice.png (Cuadrante Izquierdo)
+2. Paso 2: Borrar con backspace e ingresar Precio Limit (${limit_price_int})
+3. Paso 3: Clic {'short.png' if trade_action == 'SHORT' else 'long.png'}
+4. Paso 4: Clic activeorders.png (Cuadrante Izquierdo Inferior)
+5. Paso 5: Clic add.png (Cuadrante Izquierdo Inferior)
+6. Paso 6: Clic settakeprofit.png (Cuadrante Izquierdo Inferior)
+7. Paso 7: Clic price.png (Zona Central)
+8. Paso 8: Ingresar Precio Take Profit (${tp_price_int})
+9. Paso 9: Clic confirm.png (Zona Central) + tecla ESC
+10. Paso 10: Clic sl.png (Cuadrante Izquierdo Inferior)
+11. Paso 11: Clic price.png (Zona Central)
+12. Paso 12: Ingresar Precio Stop Loss (${sl_price_int})
+13. Paso 13: Clic confirm.png (Zona Central) + tecla ESC
+14. Paso 14: Espera 30min (1800s) y cierre del navegador (Ctrl+W)
 ===========================================================================
-💡 Estado: Secuencia visual y cierre de navegador finalizados exitosamente.
+💡 Estado: Secuencia visual finalizada exitosamente.
 ===========================================================================
 """
         logger.info(ficha)
@@ -528,19 +670,22 @@ class TradingStrategyEngine:
             trade_action = "SHORT"
             entry_price = r1
             tp_price = s1
+            sl_price = r1 + 300.0
         else:
             direction = "BEARISH / ROJA (📉)"
             trade_action = "LONG"
             entry_price = s1
             tp_price = r1
+            sl_price = s1 - 300.0
 
         logger.info(f"💡 Estado de Vela 1m: {direction}")
-        
+        logger.info(f"   🎯 Stop Loss calculado: ${sl_price:.2f}")
+
         # Registrar el detalle de la operación en margex.txt
-        log_operation_to_txt(trade_action, entry_price, tp_price, dt_1m)
+        log_operation_to_txt(trade_action, entry_price, tp_price, sl_price, dt_1m)
 
         logger.info(f"🎯 Disparando automatización visual en el navegador...")
-        PyAutoGUIAutomationEngine.execute_visual_trade(trade_action, entry_price, tp_price, ORDER_SIZE_USD, test_mode=test_mode, browser_already_open=browser_already_open)
+        PyAutoGUIAutomationEngine.execute_visual_trade(trade_action, entry_price, tp_price, sl_price, ORDER_SIZE_USD, test_mode=test_mode, browser_already_open=browser_already_open)
 
 
 def run_strategy_execution(engine: TradingStrategyEngine, test_mode: bool = False):
@@ -553,14 +698,7 @@ def run_strategy_execution(engine: TradingStrategyEngine, test_mode: bool = Fals
         webbrowser.open(MARGEX_TRADE_URL)
         single_line_wait(5, prefix="⏳ Carga inicial de página Margex")
 
-        now_art = datetime.now(timezone.utc).astimezone(ART_TZ)
-        seconds_to_close = 60 - now_art.second
-        if 0 < seconds_to_close < 60:
-            logger.info(f"⏳ [ESTRATEGIA TEST - PASO 1] Esperando {seconds_to_close}s al cierre de la vela actual de 1min...")
-            single_line_wait(seconds_to_close, prefix="⏳ [MODO TEST] Esperando cierre vela 1m")
-            time.sleep(1.5)  # Breve margen para asegurar cierre completo e indexado
-
-        logger.info("🔍 [ESTRATEGIA TEST - PASO 2] Obteniendo la vela de 1m recién cerrada para simular apertura...")
+        logger.info("🔍 [ESTRATEGIA TEST - PASO 2] Obteniendo la vela de 1m actual para simular la vela de apertura...")
         candles_1m = MarketDataFetcher.get_candles(SYMBOL, timeframe="1m", limit=30)
         candles_5m = MarketDataFetcher.get_candles(SYMBOL, timeframe="5m", limit=10)
 
@@ -570,7 +708,7 @@ def run_strategy_execution(engine: TradingStrategyEngine, test_mode: bool = Fals
 
         target_1m = candles_1m[-1]
         target_5m = candles_5m[-1]
-        logger.info(f"[SIMULACIÓN APERTURA TEST] Vela 1m recién cerrada: {target_1m['datetime_art'].strftime('%H:%M:%S ART')} (Open=${target_1m['open']:.2f}, Close=${target_1m['close']:.2f})")
+        logger.info(f"[SIMULACIÓN APERTURA TEST] Vela 1m actual: {target_1m['datetime_art'].strftime('%H:%M:%S ART')} (Open=${target_1m['open']:.2f}, Close=${target_1m['close']:.2f})")
         
         engine.evaluate_and_automate(target_1m, target_5m, test_mode=test_mode, browser_already_open=True)
         return
@@ -640,14 +778,14 @@ def main():
             time.sleep(1)
             continue
 
-        if now_art.hour == 10 and now_art.minute == 31 and 2 <= now_art.second <= 15:
+        if now_art.hour == 10 and now_art.minute == 30 and 45 <= now_art.second <= 55:
             if last_executed_day != today_date:
                 try:
                     sys.stdout.write("\r" + " " * 100 + "\r")
                     sys.stdout.flush()
                 except Exception:
                     pass
-                logger.info("🔔 ¡Hora alcanzada! 10:31 AM ART (Apertura de Wall Street). Ejecutando automatización visual...")
+                logger.info("🔔 ¡Segundo 45 alcanzado! 10:30:45 AM ART (Apertura de Wall Street). Ejecutando automatización visual...")
                 run_strategy_execution(engine, test_mode=False)
                 last_executed_day = today_date
 
@@ -658,7 +796,7 @@ def main():
                 time.sleep(60)
                 continue
 
-        status_line = f"\r⏳ Próxima ejecución: {DIAS_SEMANA[next_ny_open.weekday()]} {next_ny_open.strftime('%Y-%m-%d 10:30 ART')} | Faltan: {countdown_str}   "
+        status_line = f"\r⏳ Próxima ejecución: {DIAS_SEMANA[next_ny_open.weekday()]} {next_ny_open.strftime('%Y-%m-%d 10:30:45 ART')} | Faltan: {countdown_str}   "
         try:
             sys.stdout.write(status_line)
             sys.stdout.flush()
